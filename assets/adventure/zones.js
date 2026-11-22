@@ -84,20 +84,61 @@ export const ZONES = {
     grid: buildCavesMap(),
     npcs: [
       {
-        x: 10, y: 7,
+        x: 22, y: 43,
         style: "miner",
         name: "Cave Explorer",
         lines: [
-          "You made it through the forest!",
-          "The Crystal Caves are still being explored...",
-          "Come back soon, there will be more to discover.",
+          "Welcome to the Crystal Caves!",
+          "It's darker down here, but the crystals light the way.",
+          "Be careful. Strange creatures lurk in the deeper tunnels.",
+        ],
+      },
+      {
+        x: 6, y: 28,
+        name: "Gem Scholar",
+        lines: [
+          "These crystals have been growing for thousands of years.",
+          "They respond to mathematical patterns.",
+          "The ancient builders used puzzles to guard their secrets.",
+        ],
+      },
+      {
+        x: 16, y: 3,
+        name: "Cave Sage",
+        lines: [
+          "You have proven yourself, traveler.",
+          "The Crystal Golem guards the deepest chamber.",
+          "But that path has not yet been found...",
+          "Return when the way opens.",
         ],
       },
     ],
-    puzzles: [],
+    puzzles: [
+      {
+        x: 10, y: 34, id: "caves-gate-1",
+        question: "What is 23 x 17?",
+        answer: 391,
+        hint: "Multiplication: unlock the Crystal Gallery",
+        opens: [[8, 33], [9, 33]],
+      },
+      {
+        x: 21, y: 20, id: "caves-gate-2",
+        question: "What is 840 / 24?",
+        answer: 35,
+        hint: "Division: find the Underground Lake",
+        opens: [[22, 20], [22, 21]],
+      },
+      {
+        x: 14, y: 8, id: "caves-gate-3",
+        question: "What is 47 x 13?",
+        answer: 611,
+        hint: "Multiplication: enter the Ancient Chamber",
+        opens: [[14, 7], [15, 7]],
+      },
+    ],
     transitions: [
-      { x: 10, y: 14, zone: "forest", spawnX: 21, spawnY: 1 },
-      { x: 11, y: 14, zone: "forest", spawnX: 22, spawnY: 1 },
+      { x: 18, y: 47, zone: "boss", spawnX: 13, spawnY: 1 },
+      { x: 19, y: 47, zone: "boss", spawnX: 14, spawnY: 1 },
     ],
   },
 

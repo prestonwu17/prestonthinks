@@ -94,8 +94,8 @@ function defeatBoss() {
 
   // Trees stay standing; only their collision lifts.
   g.setWalkable(NORTH_PATH.x1, NORTH_PATH.y1, NORTH_PATH.x2, NORTH_PATH.y2);
-  addTransition("boss", { x: 13, y: 0, zone: "caves", spawnX: 10, spawnY: 13 });
-  addTransition("boss", { x: 14, y: 0, zone: "caves", spawnX: 11, spawnY: 13 });
+  addTransition("boss", { x: 13, y: 0, zone: "caves", spawnX: 18, spawnY: 46 });
+  addTransition("boss", { x: 14, y: 0, zone: "caves", spawnX: 19, spawnY: 46 });
 
   openDialog("Victory!", [
     "The creature crumbles! A path opens to the north.",

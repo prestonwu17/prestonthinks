@@ -1,7 +1,51 @@
 ---
 ---
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+$base-font-family: 'Space Grotesk', -apple-system, system-ui, sans-serif;
+$base-font-size: 17px;
+$base-line-height: 1.6;
+$text-color: #1B1B1B;
+$background-color: #FFFFFF;
+$brand-color: #2563EB;
+$grey-color: #71717A;
+$grey-color-light: #E4E4E7;
+$grey-color-dark: #3F3F46;
+$content-width: 740px;
+
 @import "minima";
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+// Header
+
+.site-header {
+  border-top: 3px solid $brand-color;
+  border-bottom: 1px solid $grey-color-light;
+}
+
+.site-title,
+.site-title:visited {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: $text-color;
+}
+
+.page-link {
+  font-weight: 500;
+  font-size: 15px;
+  color: $grey-color-dark;
+
+  &:hover {
+    color: $brand-color;
+  }
+}
+
+// Nav dropdown
 
 .nav-dropdown {
   display: inline-block;
@@ -18,21 +62,25 @@
   top: 100%;
   left: 0;
   background: #fff;
-  border: 1px solid #e8e8e8;
-  border-radius: 4px;
-  min-width: 160px;
+  border: 1px solid $grey-color-light;
+  border-radius: 8px;
+  min-width: 180px;
   z-index: 1000;
-  padding: 4px 0;
+  padding: 6px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 
   a {
     display: block;
-    padding: 6px 16px;
-    color: #111;
+    padding: 8px 16px;
+    color: $text-color;
+    font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
 
     &:hover {
-      background: #f0f0f0;
+      background: #DBEAFE;
+      color: $brand-color;
     }
   }
 }
@@ -41,7 +89,160 @@
   display: block;
 }
 
+// Homepage
+
+.hero {
+  padding: 48px 0 32px;
+}
+
+.hero-heading {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: $text-color;
+  max-width: 520px;
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.card {
+  display: block;
+  padding: 24px;
+  border: 2px solid $grey-color-light;
+  border-radius: 12px;
+  text-decoration: none;
+  color: $text-color;
+  transition: border-color 0.15s, transform 0.15s;
+
+  &:visited {
+    color: $text-color;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: $text-color;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 14px;
+    color: $grey-color;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.card--blue {
+  border-color: #BFDBFE;
+  &:hover { border-color: $brand-color; }
+  h3 { color: $brand-color; }
+}
+
+.card--orange {
+  border-color: #FED7AA;
+  &:hover { border-color: #EA580C; }
+  h3 { color: #EA580C; }
+}
+
+.card--teal {
+  border-color: #99F6E4;
+  &:hover { border-color: #0D9488; }
+  h3 { color: #0D9488; }
+}
+
+.card-count {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $brand-color;
+  background: #DBEAFE;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+// Page and post headings
+
+.post-title,
+.page-heading {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+// Video embed
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.video-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid $grey-color-light;
+
+  a {
+    font-size: 14px;
+    font-weight: 600;
+    color: $brand-color;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Footer
+
+.site-footer {
+  border-top: 1px solid $grey-color-light;
+}
+
+// Mobile
+
 @media screen and (max-width: 600px) {
+  .hero {
+    padding: 32px 0 24px;
+  }
+
+  .hero-heading {
+    font-size: 26px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
   .nav-dropdown {
     display: block;
     text-align: right;
@@ -57,6 +258,7 @@
     position: static;
     display: block;
     border: none;
+    box-shadow: none;
     min-width: 0;
     padding: 0;
 
@@ -65,8 +267,12 @@
       padding: 5px 10px;
       margin-left: 40px;
       font-size: 0.9em;
-      color: #555;
+      color: $grey-color;
       text-align: right;
+
+      &:hover {
+        background: transparent;
+      }
     }
   }
 }

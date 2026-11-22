@@ -73,17 +73,67 @@ export function buildForestMap() {
 }
 
 export function buildCavesMap() {
-  const g = new TileGrid(22, 15, "crystal");
+  const g = new TileGrid(38, 48, "crystal");
 
-  g.fill(2, 2, 19, 12, "stone");
-  g.fill(6, 4, 15, 10, "stone");
-  g.fill(10, 11, 11, 14, "stone");
+  // Room 1: Entry Grotto (center-bottom)
+  g.fill(12, 38, 25, 45, "stone");
+  g.fill(18, 46, 19, 47, "stone");
+
+  // Corridor: Room 1 north, then west to Room 2
+  g.fill(18, 34, 19, 37, "stone");
+  g.fill(8, 34, 19, 35, "stone");
+
+  // Room 2: Crystal Gallery (left side)
+  g.fill(2, 25, 15, 33, "stone");
+
+  // Corridor: Room 2 north, then east to Room 3
+  g.fill(8, 21, 9, 24, "stone");
+  g.fill(8, 20, 28, 21, "stone");
+
+  // Room 3: Underground Lake (right side)
+  g.fill(22, 12, 35, 20, "stone");
+  g.fill(26, 14, 31, 17, "water");
+
+  // Corridor: Room 3 north, then west to Room 4
+  g.fill(24, 8, 25, 11, "stone");
+  g.fill(14, 8, 25, 9, "stone");
+
+  // Room 4: Ancient Chamber (center-top)
+  g.fill(8, 1, 23, 7, "stone");
 
   place(g, [
-    [10, 14, "transition"], [11, 14, "transition"],
-    [6, 4, "crystal"], [15, 4, "crystal"],
-    [6, 10, "crystal"], [15, 10, "crystal"],
-    [9, 7, "crystal"], [12, 7, "crystal"],
+    // Room 1 crystals
+    [13, 39, "crystal"], [24, 39, "crystal"],
+    [13, 44, "crystal"], [24, 44, "crystal"],
+
+    // Room 2 crystals
+    [3, 26, "crystal"], [14, 26, "crystal"],
+    [3, 32, "crystal"], [14, 32, "crystal"],
+    [7, 29, "crystal"], [11, 30, "crystal"],
+
+    // Room 3 crystals (around the lake)
+    [23, 13, "crystal"], [34, 13, "crystal"],
+    [23, 19, "crystal"], [34, 19, "crystal"],
+
+    // Room 4 crystals
+    [9, 2, "crystal"], [22, 2, "crystal"],
+    [9, 6, "crystal"], [22, 6, "crystal"],
+    [15, 4, "crystal"], [16, 4, "crystal"],
+
+    // Gate 1: corridor into Room 2
+    [8, 33, "door"], [9, 33, "door"], [10, 34, "puzzle"],
+    [10, 33, "crystal"], [11, 33, "crystal"], [12, 33, "crystal"],
+    [13, 33, "crystal"], [14, 33, "crystal"], [15, 33, "crystal"],
+    // Gate 2: corridor into Room 3
+    [22, 20, "door"], [22, 21, "door"], [21, 20, "puzzle"],
+    // Gate 3: corridor into Room 4
+    [14, 7, "door"], [15, 7, "door"], [14, 8, "puzzle"],
+    [16, 7, "crystal"], [17, 7, "crystal"], [18, 7, "crystal"],
+    [19, 7, "crystal"], [20, 7, "crystal"], [21, 7, "crystal"],
+    [22, 7, "crystal"], [23, 7, "crystal"],
+
+    // South entry transitions
+    [18, 47, "transition"], [19, 47, "transition"],
   ]);
 
   return g;

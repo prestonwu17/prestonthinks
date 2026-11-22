@@ -36,7 +36,7 @@ export function drawGround(ctx, px, py, type, theme) {
   }
 
   if (theme === "caves") {
-    const floor = type === "stone" || type === "transition";
+    const floor = type === "stone" || type === "transition" || type === "path" || type === "grass";
     ctx.fillStyle = floor ? "#3a3a4a" : "#2a2a3a";
     ctx.fillRect(px, py, TILE, TILE);
     if (floor && (gx + gy) % 4 === 0) {
