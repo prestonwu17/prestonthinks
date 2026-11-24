@@ -7,7 +7,8 @@ layout: home
 </div>
 
 <div class="cards">
-  <a href="{{ '/math/' | append: site.data.videos.size | relative_url }}" class="card card--blue">
+  {% assign mid = site.data.videos.size | plus: 1 | divided_by: 2 %}
+  <a href="{{ '/math/' | append: mid | relative_url }}" class="card card--blue">
     <h3>Math Videos</h3>
     <p>Step-by-step explainers where I draw out solutions and walk through my thinking.</p>
     <span class="card-count">{{ site.data.videos.size }} videos</span>
